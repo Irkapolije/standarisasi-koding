@@ -1,27 +1,51 @@
+/**
+ * Merepresentasikan pengguna dengan validasi dasar atribut.
+ */
 class User {
+  /**
+   * @param {string} name Nama pengguna.
+   * @param {string} email Alamat email pengguna.
+   * @param {number} age Usia pengguna (0-150).
+   * @throws {Error} Jika input tidak valid.
+   */
   constructor(name, email, age) {
-    if (!name || name.trim() === '') {
+    const normalizedName = typeof name === 'string' ? name.trim() : '';
+    const normalizedEmail = typeof email === 'string' ? email.trim() : '';
+
+    if (!normalizedName) {
       throw new Error('Name required');
     }
-    if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    if (
+      !normalizedEmail ||
+      !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(normalizedEmail)
+    ) {
       throw new Error('Invalid email');
     }
-    if (age < 0 || age > 150) {
+    if (
+      typeof age !== 'number' ||
+      !Number.isFinite(age) ||
+      age < 0 ||
+      age > 150
+    ) {
       throw new Error('Invalid age');
     }
-    this.name = name;
-    this.email = email;
+
+    this.name = normalizedName;
+    this.email = normalizedEmail;
     this.age = age;
   }
 
+  /** @returns {string} */
   getName() {
     return this.name;
   }
 
+  /** @returns {string} */
   getEmail() {
     return this.email;
   }
 
+  /** @returns {number} */
   getAge() {
     return this.age;
   }
